@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "author": "SAFEWORK K3 Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 60,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_hr",
+      "top": 10,
+      "left": -175,
+      "attrs": { "value": "512" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_zone",
+      "top": 105,
+      "left": -175,
+      "attrs": { "value": "200" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_vib",
+      "top": 195,
+      "left": -165,
+      "attrs": { "color": "orange" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led",
+      "top": 245,
+      "left": -180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 285,
+      "left": -180,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_sos",
+      "top": 195,
+      "left": -285,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_cancel",
+      "top": 285,
+      "left": -285,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 10,
+      "left": 215,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "tft",
+      "top": 140,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "pot_hr:VCC", "red", [ "h-36", "v-35" ] ],
+    [ "esp:3V3", "pot_zone:VCC", "red", [ "h-36", "v60" ] ],
+    [ "esp:3V3", "imu:VCC", "red", [ "h-20", "v-75", "h300", "v20" ] ],
+    [ "esp:3V3", "tft:VCC", "red", [ "h-20", "v-75", "h300", "v140" ] ],
+    [ "esp:3V3", "tft:LED", "red", [ "h-20", "v-75", "h300", "v210" ] ],
+
+    [ "esp:GND.1", "pot_hr:GND", "black", [ "h-48", "v-135" ] ],
+    [ "esp:GND.1", "pot_zone:GND", "black", [ "h-48", "v-40" ] ],
+    [ "esp:GND.1", "led_vib:C", "black", [ "h-48", "v25" ] ],
+    [ "esp:GND.1", "buzzer:1", "black", [ "h-48", "v125" ] ],
+    [ "esp:GND.1", "btn_sos:2.r", "black", [ "h-48", "v45", "h-175" ] ],
+    [ "esp:GND.1", "btn_cancel:2.r", "black", [ "h-48", "v135", "h-175" ] ],
+
+    [ "esp:GND.2", "imu:GND", "black", [ "h55", "v-45" ] ],
+    [ "esp:GND.3", "tft:GND", "black", [ "h45", "v35" ] ],
+
+    [ "esp:34", "pot_hr:SIG", "magenta", [ "h-64", "v-45" ] ],
+    [ "esp:35", "pot_zone:SIG", "purple", [ "h-64", "v35" ] ],
+    [ "esp:25", "r_led:1", "orange", [ "h-64", "v105" ] ],
+    [ "r_led:2", "led_vib:A", "orange", [ "v-10" ] ],
+    [ "esp:26", "buzzer:2", "gold", [ "h-64", "v170" ] ],
+    [ "esp:27", "btn_sos:1.r", "red", [ "h-80", "v45", "h-140" ] ],
+    [ "esp:14", "btn_cancel:1.r", "limegreen", [ "h-80", "v125", "h-140" ] ],
+
+    [ "esp:22", "imu:SCL", "yellow", [ "h70", "v-40" ] ],
+    [ "esp:21", "imu:SDA", "cyan", [ "h82", "v-60" ] ],
+
+    [ "esp:5", "tft:CS", "blue", [ "h65", "v30" ] ],
+    [ "esp:4", "tft:RST", "violet", [ "h55", "v15" ] ],
+    [ "esp:16", "tft:D/C", "dodgerblue", [ "h75", "v35" ] ],
+    [ "esp:23", "tft:MOSI", "limegreen", [ "h105", "v140" ] ],
+    [ "esp:18", "tft:SCK", "gold", [ "h95", "v105" ] ],
+    [ "esp:19", "tft:MISO", "darkorange", [ "h85", "v140" ] ]
+  ],
+  "dependencies": {}
+}
