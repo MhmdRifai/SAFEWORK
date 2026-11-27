@@ -164,11 +164,6 @@ SAFEWORK/
 3. Buka browser dan akses **`http://127.0.0.1:8000`**.
 4. *(Opsional)* Jalankan `python simulate_workers.py` di terminal terpisah untuk menyimulasikan pekerja tambahan (`SAFEWORK-02` dan `SAFEWORK-03`).
 
-### 3. Deploy Dashboard 24/7 ke Cloud (Render)
-1. Push repositori ini ke GitHub.
-2. Buat layanan baru di **[render.com](https://render.com)** (**New + → Web Service**) dan hubungkan ke repositori `SAFEWORK`.
-3. Atur **Root Directory** ke `backend`, **Build Command** ke `pip install -r requirements.txt`, dan **Start Command** ke `python main.py`.
-4. Setelah aktif, dashboard dapat diakses 24 jam melalui URL `https://....onrender.com` dan langsung tersinkronisasi dengan simulasi Wokwi Web.
 
 ---
 
